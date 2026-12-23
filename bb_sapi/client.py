@@ -187,8 +187,9 @@ class SapiClient:
         Update an existing entity (PUT to ``/sapi/{entity}/{id}``).
 
         SAPI does not keep every field that is left out. For a playlist, send
-        ``status``, ``cat`` and, when it is static, ``listtype`` and ``items``
-        with every update; for a channel, send ``status`` (see the README).
+        at least ``listtype``, ``status``, ``cat`` and the contents (``items``
+        or the query) with every update; for a channel, send ``status`` (see
+        the README).
         """
         if entity in _PLAYLIST_ENTITIES:
             data = {**data, "id": str(entity_id)}
