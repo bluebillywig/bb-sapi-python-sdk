@@ -7,7 +7,7 @@ Usage::
 
     client = SapiClient(
         base_url="https://mypublication.bbvms.com",
-        shared_secret="490-55c491d354cfefb9b4d26cf22fbdd0a1",
+        shared_secret="123-0123456789abcdef0123456789abcdef",
     )
 
     # Analytics

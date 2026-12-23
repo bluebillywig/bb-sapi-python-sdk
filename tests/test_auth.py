@@ -17,26 +17,26 @@ def _expected_token(shared_secret: str, timestamp: float) -> str:
 
 
 def test_token_format():
-    auth = HotpAuth("490-deadbeef")
+    auth = HotpAuth("123-deadbeef")
     token = auth.token(timestamp=0.0)
-    assert token.startswith("490-")
+    assert token.startswith("123-")
     assert len(token) > 10
 
 
 def test_token_deterministic():
-    auth = HotpAuth("490-deadbeef")
+    auth = HotpAuth("123-deadbeef")
     assert auth.token(timestamp=100.0) == auth.token(timestamp=100.0)
 
 
 def test_token_matches_reference():
-    secret = "490-55c491d354cfefb9b4d26cf22fbdd0a1"
+    secret = "123-0123456789abcdef0123456789abcdef"
     auth = HotpAuth(secret)
     ts = 1_700_000_000.0
     assert auth.token(timestamp=ts) == _expected_token(secret, ts)
 
 
 def test_headers():
-    auth = HotpAuth("490-deadbeef")
+    auth = HotpAuth("123-deadbeef")
     headers = auth.headers(timestamp=0.0)
     assert "rpctoken" in headers
     assert headers["rpctoken"] == auth.token(timestamp=0.0)
