@@ -16,7 +16,7 @@ import responses as resp_lib
 from bb_sapi import KNOWN_OPERATORS, Filter, FilterSet, SapiClient
 
 BASE_URL = "https://test.bbvms.com"
-SECRET = "490-deadbeef"
+SECRET = "123-deadbeef"
 
 
 def make_client() -> SapiClient:

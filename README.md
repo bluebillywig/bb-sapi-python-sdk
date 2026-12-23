@@ -35,7 +35,7 @@ from bb_sapi import SapiClient
 
 client = SapiClient(
     base_url="https://mypublication.bbvms.com",
-    shared_secret="490-55c491d354cfefb9b4d26cf22fbdd0a1",
+    shared_secret="123-0123456789abcdef0123456789abcdef",
 )
 
 # Top 10 videos this month
@@ -70,12 +70,12 @@ The SAPI uses HOTP (HMAC-SHA1) with a 120-second time window.
 Obtain your shared secret from your Blue Billywig account:
 **Account Settings → API Keys → Show Secret**
 
-Format: `{id}-{hex_secret}` — e.g. `490-55c491d354cfefb9b4d26cf22fbdd0a1`
+Format: `{id}-{hex_secret}` — e.g. `123-0123456789abcdef0123456789abcdef`
 
 ```python
 client = SapiClient(
     base_url="https://mypublication.bbvms.com",
-    shared_secret="490-55c491d354cfefb9b4d26cf22fbdd0a1",
+    shared_secret="123-0123456789abcdef0123456789abcdef",
 )
 ```
 
@@ -83,7 +83,7 @@ client = SapiClient(
 
 ```bash
 export SAPI_BASE_URL=https://mypublication.bbvms.com
-export SAPI_SHARED_SECRET=490-55c491d354cfefb9b4d26cf22fbdd0a1
+export SAPI_SHARED_SECRET=123-0123456789abcdef0123456789abcdef
 ```
 
 ## Analytics
@@ -314,7 +314,7 @@ reach, and pre-roll creative breakdown.
 
 ```bash
 SAPI_BASE_URL=https://mypub.bbvms.com \
-SAPI_SHARED_SECRET=490-... \
+SAPI_SHARED_SECRET=123-... \
 SAPI_FROM_DATE=2026-01-01 \
 SAPI_TO_DATE=2026-03-31 \
 python examples/analytics_export.py

@@ -13,7 +13,7 @@ from bb_sapi.exceptions import SapiError
 from bb_sapi.upload import TusUploader, _b64
 
 BASE_URL = "https://test.bbvms.com"
-SECRET = "490-deadbeef"
+SECRET = "123-deadbeef"
 
 TUS_CREATE_RESPONSE = {
     "tusUploadId": "abc123",
