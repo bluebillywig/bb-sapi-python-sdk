@@ -44,6 +44,10 @@ from bb_sapi.upload import TusUploader, UploadResult, UploadStatus
 _ANALYTICS_PATH = "/sapi/analytics"
 _JWT_TTL = 3300  # re-fetch JWT ~55 minutes before 1-hour expiry
 
+# The entity names that SAPI serves with its playlist controller. An update of
+# one creates a new playlist when the body has no id, whatever the URL says.
+_PLAYLIST_ENTITIES = frozenset({"playlist", "mediacliplist", "cliplist", "preset"})
+
 
 class SapiClient:
     """
@@ -186,7 +190,15 @@ class SapiClient:
         *,
         params: Optional[dict[str, str]] = None,
     ) -> dict[str, Any]:
-        """Update an existing entity (PUT to ``/sapi/{entity}/{id}``)."""
+        """
+        Update an existing entity (PUT to ``/sapi/{entity}/{id}``).
+
+        SAPI does not keep every field that is left out. For a playlist, send
+        ``status``, ``cat`` and, when it is static, ``listtype`` and ``items``
+        with every update; for a channel, send ``status`` (see the README).
+        """
+        if entity in _PLAYLIST_ENTITIES:
+            data = {**data, "id": str(entity_id)}
         return self._sapi_request("PUT", f"/sapi/{entity}/{entity_id}", json=data, params=params)
 
     def delete(
