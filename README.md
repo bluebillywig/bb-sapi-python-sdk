@@ -199,9 +199,13 @@ client.update("playlist", "12", {
 
 **Warning:** SAPI does not keep every field that an update leaves out. Send these with every update:
 
-- Playlists: `listtype` (`static`) and `items`, together. When one of the two is missing, a static
-  playlist loses all its items. The `items` of a `get` leave out projects, so add those yourself.
+- Playlists: `listtype`, with the current type of the playlist (`static`, `dynamic` or `collection`).
+  Without it SAPI makes the playlist static, and a dynamic playlist or a collection loses its contents.
+- Static playlists and collections: `items`. Without it the playlist loses all its items. The `items`
+  of a `get` leave out projects, so add those yourself.
+- Dynamic playlists: `filterType` with its `filters` or `query`. Without them SAPI replaces the query.
 - Playlists: `cat` (a list of tag names). Without it the playlist loses its tags.
+- Playlists: `usetype`. Without it the use type becomes `editorial`.
 - Playlists and channels: `status`. Without it a published playlist or channel becomes a draft.
 
 `client.update("playlist", ...)` always sends the id in the body too (an `id` in the properties is replaced), because SAPI
