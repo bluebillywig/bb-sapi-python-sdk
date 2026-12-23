@@ -1,4 +1,6 @@
 """Tests for SapiClient."""
+import json
+
 import pytest
 import responses as resp_lib
 
@@ -114,3 +116,21 @@ def test_analytics_error_body():
     client = make_client()
     with pytest.raises(SapiAnalyticsError, match="unknown entity"):
         client.analytics.views("mediaclip", "2026-01-01", "2026-03-31")
+
+
+@resp_lib.activate
+@pytest.mark.parametrize("entity", ["playlist", "mediacliplist", "cliplist", "preset"])
+@pytest.mark.parametrize("data", [{"title": "New"}, {"id": "999", "title": "New"}])
+def test_playlist_update_sends_the_id_argument_in_the_body(entity, data):
+    resp_lib.add(resp_lib.PUT, f"{BASE_URL}/sapi/{entity}/12", json={"id": "12"})
+    before = dict(data)
+    make_client().update(entity, 12, data)
+    assert json.loads(resp_lib.calls[0].request.body) == {"id": "12", "title": "New"}
+    assert data == before
+
+
+@resp_lib.activate
+def test_update_of_another_entity_sends_the_data_as_given():
+    resp_lib.add(resp_lib.PUT, f"{BASE_URL}/sapi/mediaclip/12", json={"id": "12"})
+    make_client().update("mediaclip", 12, {"title": "New"})
+    assert json.loads(resp_lib.calls[0].request.body) == {"title": "New"}
